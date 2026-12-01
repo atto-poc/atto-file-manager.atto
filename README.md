@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Directory model, filesystem adapter, search index, watcher actor. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use temporary sandbox tree, stable file IDs and canonical paths; implement listing/search, incremental watcher reconciliation and cancellable copies; no access outside selected root.
+
+### Executable acceptance workload
+Create/rename/delete 100 files, compare index with full scan, cancel copy, handle permission failure.
+
+### Formal obligations
+Index equivalence, root containment and atomic visible operation policy. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Scan speed, search latency and watcher lag. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
